@@ -25,7 +25,7 @@ TaikoUniverseのMac版を配布し、ゲーム内アップデーターに更新�
    /usr/bin/python3 tools/macos-updater/manage.py package "/path/to/TaikoUniverse.app" build/macos-release-v0.7.0.2
    ```
 
-4. ターミナルに表示されたタグを控えます。出力先のフォルダを開くには、同じターミナルで `open build/macos-release-v0.7.0.2` を実行します。中に **`TaikoUniverse-macOS-v0.7.0.2.zip`** と **`macos-appcast.xml`** が生成されます。
+4. ターミナルに表示されたタグを控えます。出力先のフォルダを開くには、同じターミナルで `open build/macos-release-v0.7.0.2` を実行します。中に **`TaikoUniverse-macOS-v0.7.0.2.zip`**、**`macos-appcast.xml`**、**`TaikoUniverse-macOS.dmg`** の3つが生成されます。ZIPと更新一覧はゲーム内アップデート用、DMGは公式サイトからの新規ダウンロード用です。出力先は毎回まだ存在しないフォルダ名を指定してください。
 
 この操作は初回設定を済ませたMacで行います。更新の署名には、初回設定時にキーチェーンへ保存した鍵を使います。
 
@@ -35,11 +35,23 @@ TaikoUniverseのMac版を配布し、ゲーム内アップデーターに更新�
 2. **Choose a tag** に手順2で控えたタグを入力します。初回のアプリが `0.7.0.1` なら **`v0.7.0.1`** です。候補の **Create new tag** を選び、**Target** は `main` にします。
    **Choose a tag の値は、ターミナルに表示されたタグと完全に一致させてください。** `TaikoUniverse_macOS_v0.7.0.2` のように接頭辞を加えると、更新一覧に記録されたZIPのURLが404になります。製品名などは Release title に入れます。
 3. **Release title** に `TaikoUniverse macOS v0.7.0.1` などの表示名を入れ、必要に応じて本文に更新内容を書きます。タイトルは自由に決められます。アップデーターが配布先を参照する際は、手順2で控えたタグを使います。
-4. 添付欄に、手順2で生成した **ZIPと `macos-appcast.xml` の両方**をドラッグし、アップロードの完了を待ちます。
+4. 添付欄に、手順2で生成した **ZIP・`macos-appcast.xml`・`TaikoUniverse-macOS.dmg` の3つ**をドラッグし、アップロードの完了を待ちます。
 5. 安定版として **Set as the latest release** を選び、**Publish release** を押します。 [GitHubのRelease作成手順](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository#creating-a-release)
 
 ## 4. 更新を確認する
 
-アップデーター入りの初回版は、一度だけ手動でインストールします。ZIPを展開したら、Finderで `TaikoUniverse.app` を「アプリケーション」へ移動し、移動先から起動します。ダウンロード直後の場所で起動すると、macOSの読み取り専用の一時領域から実行され、更新案内が出ない場合があります。 [Sparkleの配布ガイド](https://sparkle-project.org/documentation/#4-distributing-your-app)
+アップデーター入りの初回版は、一度だけ手動でインストールします。DMGを開いたら、中の `TaikoUniverse.app` を `Applications` へドラッグしてコピーし、「アプリケーション」フォルダから起動します。DMG内のアプリを直接起動すると更新できない場合があります。ダウンロード直後の場所で起動すると、macOSの読み取り専用の一時領域から実行され、更新案内が出ない場合があります。 [Sparkleの配布ガイド](https://sparkle-project.org/documentation/#4-distributing-your-app)
 
 次の版を公開したら、**手元に残しておいた旧版**を起動し、タイトル画面に更新案内が出るか確認します。更新を選んだ後は、再起動して新しい版になり、設定が引き継がれていることを確認します。
+
+## 5. 公式サイトのダウンロード先
+
+DMGを添付したReleaseを公開した後、初回だけ公式サイトの `data/config.json` の `downloads.mac` を次のURLに変更します。公開した最新Releaseに同じ名前のDMGが必要です。
+
+```text
+https://github.com/EITAN3587/TaikoUniverse-macUpdater/releases/latest/download/TaikoUniverse-macOS.dmg
+```
+
+以後も毎回DMG名は `TaikoUniverse-macOS.dmg` のまま、ZIP・更新一覧と同じ最新Releaseに添付します。更新一覧はZIPを指しているので、ZIPを省略したり、表示されたタグと別のタグにすると自動更新が失敗します。更新一覧とZIPは生成後に編集せず、そのまま添付します。
+
+未公証のMac版は初回起動時にmacOSの確認が表示されることがあります。初回版をインストール後、別のMacでも旧版から新版への更新と再起動を確認してください。
