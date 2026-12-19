@@ -33,6 +33,7 @@ TaikoUniverseのMac版を配布し、ゲーム内アップデーターに更新�
 
 1. [Releases](https://github.com/EITAN3587/TaikoUniverse-macUpdater/releases) を開き、**Draft a new release** を押します。初回は **Create a new release** と表示される場合もあります。
 2. **Choose a tag** に手順2で控えたタグを入力します。初回のアプリが `0.7.0.1` なら **`v0.7.0.1`** です。候補の **Create new tag** を選び、**Target** は `main` にします。
+   **Choose a tag の値は、ターミナルに表示されたタグと完全に一致させてください。** `TaikoUniverse_macOS_v0.7.0.2` のように接頭辞を加えると、更新一覧に記録されたZIPのURLが404になります。製品名などは Release title に入れます。
 3. **Release title** に `TaikoUniverse macOS v0.7.0.1` などの表示名を入れ、必要に応じて本文に更新内容を書きます。タイトルは自由に決められます。アップデーターが配布先を参照する際は、手順2で控えたタグを使います。
 4. 添付欄に、手順2で生成した **ZIPと `macos-appcast.xml` の両方**をドラッグし、アップロードの完了を待ちます。
 5. 安定版として **Set as the latest release** を選び、**Publish release** を押します。 [GitHubのRelease作成手順](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository#creating-a-release)
